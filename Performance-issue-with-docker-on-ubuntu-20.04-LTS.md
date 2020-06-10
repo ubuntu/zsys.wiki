@@ -7,13 +7,9 @@ This has been discussed on [this bug report](https://bugs.launchpad.net/bugs/187
 To migrate manually, you can run this script. /!\ It will stop the docker daemon. If you have a specific configuration preventing docker to be stopped, please replace the `systemctl` commands accordingly.
 
 ```sh
-set -e
+set -eU
 # Check where the closest mountpoint is (if it’s zfs)
 docker_parent_mountpoint="$(findmnt -n -o SOURCE -T /var/lib/docker -t zfs || true)"
-if [ -z "${docker_parent_mountpoint}" ]; then
-    # case of new installation
-    docker_parent_mountpoint="$(findmnt -n -o SOURCE -T /var/lib -t zfs || true)"
-fi
 if [ -n "${docker_parent_mountpoint}" ]; then
     if [ "$(zfs get mountpoint -H -o value "${docker_parent_mountpoint}")" != "/var/lib/docker" ]; then
         pool="${docker_parent_mountpoint%%/*}"
