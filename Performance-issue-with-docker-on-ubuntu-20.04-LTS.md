@@ -4,7 +4,7 @@ New installations after docker.io version **19.03.8-0ubuntu2** are not impacted,
 
 This has been discussed on [this bug report](https://bugs.launchpad.net/bugs/1879473) and directly with [Docker upstream](https://github.com/moby/moby/issues/41055).
 
-To migrate manually, you can run this script. /!\ It will stop the docker daemon. If you have a specific configuration preventing docker to be stopped, please replace the `systemctl` commands accordingly.
+To migrate manually, you can run this script **as root**. /!\ It will stop the docker daemon. If you have a specific configuration preventing docker to be stopped, please replace the `systemctl` commands accordingly.
 
 ```sh
 set -eu
